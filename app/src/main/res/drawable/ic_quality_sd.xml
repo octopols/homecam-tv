@@ -1,0 +1,24 @@
+<!--
+    Material Symbols Rounded — filled, weight 400, 24dp. Google's official icon set, converted verbatim
+    from google/material-design-icons (sd).
+
+    One family for the whole app. Mixing icon sets is the fastest way to make an interface look assembled
+    rather than designed: stroke weights, corner radii and optical sizing all differ between families, and
+    at 3 m those differences read as sloppiness even when nobody can name what is wrong.
+
+    The source viewBox is "0 -960 960 960" — y runs from -960 to 0 — which Android's vector format cannot
+    express, because its viewport always starts at the origin. The translateY group shifts the geometry into
+    that space rather than rewriting the path data, so the curves stay exactly Google's instead of something
+    re-traced by hand.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm120-200h120q17 0 28.5-11.5T440-400v-60q0-17-11.5-28.5T400-500H300v-40h80q0 8 6 14t14 6h20q8 0 14-6t6-14v-20q0-17-11.5-28.5T400-600H280q-17 0-28.5 11.5T240-560v60q0 17 11.5 28.5T280-460h100v40h-80q0-8-6-14t-14-6h-20q-8 0-14 6t-6 14v20q0 17 11.5 28.5T280-360Zm260 0h140q17 0 28.5-11.5T720-400v-160q0-17-11.5-28.5T680-600H540q-8 0-14 6t-6 14v200q0 8 6 14t14 6Zm40-60v-120h80v120h-80Z" />
+    </group>
+</vector>

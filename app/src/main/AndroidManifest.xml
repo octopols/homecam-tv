@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!--
+        Declared as a TV app, with both features optional.
+
+        `leanback` is not required so the same APK installs on a phone or tablet for testing; a TV without
+        it does not exist. `touchscreen` must be explicitly optional or Google TV filters the app out
+        entirely — a TV has no touchscreen, and the default assumption is that an app needs one.
+    -->
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+
+    <application
+        android:name=".HomeCamApp"
+        android:allowBackup="false"
+        android:banner="@drawable/banner"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.HomeCam"
+        android:usesCleartextTraffic="true">
+
+        <!--
+            allowBackup is off, and deliberately.
+
+            Preferences here include the recorder's password and the privacy PIN. Cloud backup would copy
+            both off the device and restore them onto whatever hardware the account is next signed into,
+            which is a poor trade for saving a household one re-entry.
+
+            usesCleartextTraffic is on because it has to be: the recorder speaks RTSP and plain HTTP on the
+            LAN, with no TLS on offer. This is not a choice the app gets to make. What contains it is the
+            network shape rather than the transport — the camera segment sits behind carrier NAT with no
+            inbound path and no delegated IPv6, and remote access goes through the vendor's P2P app instead
+            of an exposed port.
+        -->
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize|density"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape">
+
+            <!--
+                LEANBACK_LAUNCHER puts the app on the Android TV home row; LAUNCHER keeps it visible on a
+                phone or tablet, which is where most of the testing happens.
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

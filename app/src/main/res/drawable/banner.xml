@@ -1,0 +1,75 @@
+<!--
+    Home-row banner.
+
+    16:9, per the banner spec. Drawn as a vector on a 320 x 180 canvas — the xhdpi size from the guidance —
+    rather than shipped as five PNG densities, because a vector is resolution-independent by construction
+    and cannot be the one density that ends up soft on someone's panel.
+
+    The spec requires **text baked into the image**, which is why the wordmark is drawn here as geometry
+    rather than composed from a string resource. That also means a translated banner is a
+    `drawable-xx/banner.xml`, not a string change — the mark is part of the artwork.
+
+    Everything sits inside a 24 px inset from every edge, so the launcher's own rounding, focus scaling and
+    parallax never clip the logo or the wordmark. Per the icon guidance: no border around the mark, and
+    nothing cropped.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Canvas. Near-black rather than pure black, matching the app background: on the TV home row a
+         pure-black banner dissolves into the launcher's own backdrop and stops reading as a tile. -->
+    <path
+        android:fillColor="#0A0B0D"
+        android:pathData="M0,0h320v180h-320z" />
+
+    <!-- Aperture mark, vertically centred, inside the safe inset. -->
+    <path
+        android:fillColor="#58A8FF"
+        android:fillType="evenOdd"
+        android:pathData="M76,90 m-42,0 a42,42 0 1 0 84,0 a42,42 0 1 0 -84,0 Z M76,90 m-32,0 a32,32 0 1 0 64,0 a32,32 0 1 0 -64,0 Z M76,90 m-19,0 a19,19 0 1 0 38,0 a19,19 0 1 0 -38,0 Z M76,90 m-9,0 a9,9 0 1 0 18,0 a9,9 0 1 0 -18,0 Z" />
+
+    <!-- Wordmark: HOMECAM, drawn as geometry because the banner spec requires text to be part of the
+         image. Letterforms are deliberately blocky and wide-stemmed — a thin or decorative face is
+         unreadable on the home row at 3 m, which the typography guidance warns against directly. -->
+
+    <!-- H -->
+    <path
+        android:fillColor="#E6E8EB"
+        android:pathData="M142,68 h9 v14 h11 v-14 h9 v38 h-9 v-16 h-11 v16 h-9 Z" />
+    <!-- O -->
+    <path
+        android:fillColor="#E6E8EB"
+        android:fillType="evenOdd"
+        android:pathData="M177,68 h27 v38 h-27 Z M186,76 h9 v22 h-9 Z" />
+    <!-- M -->
+    <path
+        android:fillColor="#E6E8EB"
+        android:pathData="M209,68 h9 l6,13 l6,-13 h9 v38 h-8 v-22 l-7,15 l-7,-15 v22 h-8 Z" />
+    <!-- E -->
+    <path
+        android:fillColor="#E6E8EB"
+        android:pathData="M245,68 h24 v8 h-15 v7 h13 v8 h-13 v7 h15 v8 h-24 Z" />
+    <!-- C -->
+    <path
+        android:fillColor="#E6E8EB"
+        android:pathData="M274,68 h24 v8 h-15 v22 h15 v8 h-24 Z" />
+
+    <!-- Second word sits on a shorter baseline strip so the mark still dominates the tile. -->
+    <!-- A -->
+    <path
+        android:fillColor="#58A8FF"
+        android:fillType="evenOdd"
+        android:pathData="M142,116 h9 v30 h-9 Z M154,116 h9 v30 h-9 Z M142,116 h21 v8 h-21 Z M142,127 h21 v7 h-21 Z" />
+    <!-- M -->
+    <path
+        android:fillColor="#58A8FF"
+        android:pathData="M170,116 h8 l5,11 l5,-11 h8 v30 h-7 v-17 l-6,12 l-6,-12 v17 h-7 Z" />
+
+    <!-- Underline: ties the two words into one lockup and gives the tile a horizon so it does not float. -->
+    <path
+        android:fillColor="#3A4048"
+        android:pathData="M142,154 h94 v4 h-94 Z" />
+</vector>

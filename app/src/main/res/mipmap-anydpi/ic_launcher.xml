@@ -1,0 +1,28 @@
+<!--
+    Launcher icon fallback for API 23-25, which predate adaptive icons.
+
+    `mipmap-anydpi-v26` wins from API 26 up; this is what the rest resolve. It has to exist: `android:icon`
+    points at `@mipmap/ic_launcher`, and with only the v26 variant present an older device finds no resource.
+
+    Same Material Symbols `security` mark, drawn to fill its own bounds since nothing will mask it here.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <path
+        android:fillColor="#0B0C0E"
+        android:pathData="M0,0h80v80h-80z" />
+    <group
+        android:translateX="14"
+        android:translateY="14"
+        android:scaleX="0.05416"
+        android:scaleY="0.05416">
+        <group android:translateY="960">
+            <path
+                android:fillColor="#7CB9FF"
+                android:pathData="M480-164q97-30 162-118.5T718-480H480v-315l-240 90v207q0 7 2 18h238v316Zm0 80q-7 0-13-1t-12-3q-135-45-215-166.5T160-516v-189q0-25 14.5-45t37.5-29l240-90q14-5 28-5t28 5l240 90q23 9 37.5 29t14.5 45v189q0 140-80 261.5T505-88q-6 2-12 3t-13 1Z" />
+        </group>
+    </group>
+</vector>

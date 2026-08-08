@@ -1,0 +1,39 @@
+[versions]
+agp = "8.6.1"
+kotlin = "2.0.21"
+coreKtx = "1.13.1"
+activityCompose = "1.9.3"
+lifecycle = "2.8.6"
+composeBom = "2024.09.03"
+coroutines = "1.8.1"
+# 1.0.0, not 1.1.0. tv-material 1.1.0 pulls Compose 1.10 and Kotlin 2.1, which would drag the whole
+# toolchain forward; 1.0.0 already contains every component this app uses — all five card variants, all six
+# button variants, Carousel, TabRow, NavigationDrawer, ListItem and the selection controls.
+tvMaterial = "1.0.0"
+libvlc = "3.6.5"
+
+[libraries]
+core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }
+
+compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+compose-ui = { group = "androidx.compose.ui", name = "ui" }
+compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
+compose-animation = { group = "androidx.compose.animation", name = "animation" }
+compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+
+tv-material = { group = "androidx.tv", name = "tv-material", version.ref = "tvMaterial" }
+coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
+
+# libVLC rather than Media3. Dahua RTSP, and H.265 in particular, is not handled dependably by
+# ExoPlayer/Media3 — streams open then stall, or never negotiate at all. This costs a much larger APK and is
+# the reason minifying is left off in release; the smaller option simply does not work against this recorder.
+libvlc = { group = "org.videolan.android", name = "libvlc-all", version.ref = "libvlc" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

@@ -1,0 +1,24 @@
+<!--
+    Material Symbols Rounded — filled, weight 400, 24dp. Google's official icon set, converted verbatim
+    from google/material-design-icons (play_arrow).
+
+    One family for the whole app. Mixing icon sets is the fastest way to make an interface look assembled
+    rather than designed: stroke weights, corner radii and optical sizing all differ between families, and
+    at 3 m those differences read as sloppiness even when nobody can name what is wrong.
+
+    The source viewBox is "0 -960 960 960" — y runs from -960 to 0 — which Android's vector format cannot
+    express, because its viewport always starts at the origin. The translateY group shifts the geometry into
+    that space rather than rewriting the path data, so the curves stay exactly Google's instead of something
+    re-traced by hand.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M320-273v-414q0-17 12-28.5t28-11.5q5 0 10.5 1.5T381-721l326 207q9 6 13.5 15t4.5 19q0 10-4.5 19T707-446L381-239q-5 3-10.5 4.5T360-233q-16 0-28-11.5T320-273Z" />
+    </group>
+</vector>

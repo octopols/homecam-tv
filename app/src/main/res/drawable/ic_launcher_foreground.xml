@@ -1,0 +1,31 @@
+<!--
+    Adaptive-icon foreground.
+
+    The same Material Symbols `security` glyph the drawer uses as the app mark, so the icon on the TV home row
+    and the mark inside the app are the identical shape rather than two different attempts at a logo.
+
+    The 108dp canvas has a 72dp centre safe zone — the launcher may mask anything outside it to a circle,
+    squircle or rounded square, and it parallaxes the layers as focus moves. The glyph is scaled to a 54dp box
+    centred at (54, 54), leaving margin on every side even under the most aggressive mask. No border, nothing
+    cropped: the icon guidance calls out both, because a border is the first thing a mask cuts through.
+
+    The nested group converts the symbol's "0 -960 960 960" viewBox into Android's origin-based viewport, then
+    scales 960 down to 54dp and centres it.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:translateX="27"
+        android:translateY="27"
+        android:scaleX="0.05625"
+        android:scaleY="0.05625">
+        <group android:translateY="960">
+            <path
+                android:fillColor="#7CB9FF"
+                android:pathData="M480-164q97-30 162-118.5T718-480H480v-315l-240 90v207q0 7 2 18h238v316Zm0 80q-7 0-13-1t-12-3q-135-45-215-166.5T160-516v-189q0-25 14.5-45t37.5-29l240-90q14-5 28-5t28 5l240 90q23 9 37.5 29t14.5 45v189q0 140-80 261.5T505-88q-6 2-12 3t-13 1Z" />
+        </group>
+    </group>
+</vector>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        The window background, shown before Compose draws its first frame.
+
+        Must match Surface0 in ui/theme/Color.kt — the Claude 2.0 study's dark background, #1A202C.
+        Anything else makes every cold start flash one colour and then shift to another.
+    -->
+    <color name="canvas">#FF1A202C</color>
+</resources>

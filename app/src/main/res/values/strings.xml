@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    All viewer-facing text.
+
+    Two conventions, both from the design guidance:
+
+    * Button and action labels are **sentence case** — capitalise the first word and proper nouns only.
+    * Supporting text says what a setting *does to you*, not what it is named. On a TV the viewer cannot
+      hover to find out and will not open a help page, so the explanation has to be on screen.
+
+    Strings live here rather than inline in Kotlin so that a translation is a matter of adding a
+    values-xx/strings.xml, and so that the same wording cannot drift between two screens.
+-->
+<resources>
+
+    <string name="app_name">HomeCam</string>
+
+    <!-- ==================== Destinations ==================== -->
+    <string name="destination_multiview">Camera wall</string>
+    <string name="destination_recordings">Recordings</string>
+    <string name="destination_status">Status</string>
+    <string name="destination_settings">Settings</string>
+
+    <!-- ==================== Shared actions ==================== -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+
+    <!-- ==================== Badges ==================== -->
+    <string name="badge_live">Live</string>
+    <string name="badge_recorded">Recorded</string>
+
+    <!-- ==================== Camera status ==================== -->
+    <string name="status_online">Online</string>
+    <string name="status_checking">Checking</string>
+    <string name="status_offline">Not responding</string>
+    <string name="status_unreachable">Recorder offline</string>
+    <string name="status_disabled">Switched off</string>
+
+    <!-- ==================== Snapshots ==================== -->
+    <string name="snapshot_unavailable">No image</string>
+
+    <!-- ==================== Empty states ==================== -->
+    <string name="home_no_cameras_title">No cameras</string>
+    <string name="home_no_cameras_detail">The recorder reported no channels. Try Scan for cameras in Settings.</string>
+
+    <!-- ==================== Camera wall ==================== -->
+    <string name="multiview_header_supporting">%1$s · %2$d of %3$d responding</string>
+    <string name="multiview_fullscreen">Fullscreen</string>
+    <string name="tile_empty">Empty slot</string>
+    <string name="tile_stream_ended">Stream ended</string>
+    <string name="tile_no_video">No picture on this stream</string>
+    <string name="tile_reconnecting">Reconnecting</string>
+    <string name="tile_attempt">Attempt %1$d</string>
+
+    <!-- ==================== Live player ==================== -->
+    <string name="player_no_camera_title">Camera not found</string>
+    <string name="player_no_camera_detail">Channel %1$d is not in the current camera list.</string>
+    <string name="player_mute">Mute</string>
+    <string name="player_unmute">Unmute</string>
+    <string name="player_no_video_title">No picture on this stream</string>
+    <string name="player_no_video_detail">The recorder opened the stream but sent no video. Check that this channel is encoding video.</string>
+    <string name="player_ended_title">The stream stopped</string>
+    <string name="player_ended_detail">A live stream should not end on its own. Reconnect, or check the camera.</string>
+    <string name="player_failed_title">Reconnecting</string>
+
+    <!-- ==================== Playback ==================== -->
+    <string name="playback_channel">Channel %1$d</string>
+    <string name="playback_previous_day">Previous day</string>
+    <string name="playback_next_day">Next day</string>
+    <string name="playback_pick_date">Pick a date</string>
+    <string name="playback_no_recording_title">No recordings</string>
+    <string name="playback_no_recording_detail">Nothing was recorded on %1$s. The disk holds about two weeks and overwrites the oldest footage.</string>
+    <string name="playback_future_title">That date has not happened yet</string>
+    <string name="playback_future_detail">Step back to a day that has already been recorded.</string>
+    <string name="playback_loading">Loading\u2026</string>
+    <string name="playback_pause">Pause</string>
+    <string name="playback_resume">Resume</string>
+    <string name="playback_window_ended_title">End of this window</string>
+    <string name="playback_window_ended_detail">Move the timeline and press Select to carry on from anywhere.</string>
+    <string name="playback_failed_title">This clip would not open</string>
+    <string name="playback_failed_detail">Recorded playback over RTSP is unreliable on TV hardware, especially for H.265 channels. Live view is unaffected. For history, use the DMSS app on a phone or the recorder\'s own HDMI output.</string>
+
+    <!-- ==================== Status ==================== -->
+    <string name="status_refresh">Check now</string>
+    <string name="status_never_checked">Not checked yet</string>
+    <string name="status_last_checked">Checked at %1$s</string>
+    <string name="status_summary_responding">Cameras responding</string>
+    <string name="status_summary_recorder">Recorder</string>
+    <string name="status_summary_recorder_up">Up</string>
+    <string name="status_summary_recorder_down">Down</string>
+    <string name="status_summary_main_stream">On the main stream</string>
+
+    <string name="status_cameras_header">Cameras</string>
+    <string name="status_channel_zone">Channel %1$d · %2$s</string>
+    <string name="status_notes_header">Worth knowing</string>
+    <string name="status_note_probe">A camera counts as responding when it returns a still frame through the recorder. That covers the camera, the cable and the recorder in one check.</string>
+    <string name="status_note_single_disk">There is one disk and no redundancy. If a clip matters, export it before the disk loops over it.</string>
+
+    <!-- ==================== Timeline ==================== -->
+    <string name="timeline_range">%1$s – %2$s</string>
+    <string name="timeline_select_to_play">Select to play from here</string>
+    <string name="timeline_gap">Nothing recorded here</string>
+    <string name="timeline_loading">Checking what is recorded\u2026</string>
+    <string name="timeline_unknown">Could not read the recording index</string>
+
+    <!-- ==================== Status verdict ==================== -->
+    <string name="status_verdict_ok">Everything is recording</string>
+    <string name="status_verdict_ok_detail">All %1$d cameras are answering and the recorder is writing to disk.</string>
+    <string name="status_verdict_partial">Some cameras are not answering</string>
+    <string name="status_verdict_partial_detail">%1$d of %2$d are not responding. Anything they should have recorded is not being recorded.</string>
+    <string name="status_verdict_unreachable">Cannot reach the recorder</string>
+    <string name="status_verdict_unreachable_detail">Nothing answered at %1$s. Until that is fixed nothing can be said about the individual cameras.</string>
+    <string name="status_verdict_none">No cameras are switched on</string>
+    <string name="status_verdict_none_detail">No channels are configured, so there is nothing to check.</string>
+    <string name="status_stream_main">Main stream \u00b7 %1$s</string>
+    <string name="status_stream_sub">Sub-stream \u00b7 %1$s</string>
+
+    <!-- ==================== Settings ==================== -->
+    <string name="settings_supporting">Stored on this TV only. Nothing is sent anywhere.</string>
+
+    <string name="settings_wall_header">Wall layout</string>
+
+    <string name="settings_stream_header">Stream buffer</string>
+    <string name="settings_buffer_value">%1$d ms</string>
+    <string name="settings_buffer_lowest">Closest to real time. Needs a solid wired or strong Wi-Fi connection.</string>
+    <string name="settings_buffer_low">A good default for a TV near the router.</string>
+    <string name="settings_buffer_medium">Steadier on a weaker signal, roughly half a second behind.</string>
+    <string name="settings_buffer_high">Most tolerant of a poor signal. Noticeably behind real time.</string>
+
+    <string name="settings_audio_headline">Camera audio</string>
+    <string name="settings_audio_supporting">Only ever applies fullscreen. The wall always stays silent.</string>
+
+    <string name="settings_cameras_header">Cameras</string>
+    <string name="settings_cameras_supporting">Names come from the recorder. Set the zone, or switch off a channel that is not wired up.</string>
+    <string name="settings_name_channel">Channel %1$d</string>
+    <string name="settings_camera_detail">Channel %1$d \u00b7 %2$s</string>
+    <string name="settings_recorder_unknown">Recorder not identified</string>
+    <string name="settings_channels_found">%1$d channels found</string>
+    <string name="settings_channels_of_max">%1$d of %2$d channels in use</string>
+    <string name="settings_scan">Scan for cameras</string>
+    <string name="settings_about_header">About</string>
+    <string name="settings_about_supporting">Who made this, and where to find it.</string>
+    <string name="settings_made_by">Made with love by</string>
+    <string name="settings_author">Hirnaymay Bhaskar</string>
+    <string name="settings_source_label">Source</string>
+    <string name="settings_source_url" translatable="false">github.com/octopols</string>
+    <string name="settings_support_label">Support</string>
+    <string name="settings_support_url" translatable="false">paypal.me/hirnaymay</string>
+
+    <string name="settings_address_label">Address</string>
+    <string name="settings_user_label">User</string>
+    <string name="settings_password_label">Password</string>
+    <string name="settings_rtsp_port">RTSP port</string>
+    <string name="settings_http_port">HTTP port</string>
+    <string name="settings_value_unset">Not set</string>
+    <string name="settings_not_configured">No recorder set</string>
+    <string name="settings_not_configured_detail">Open Settings and enter the address of your recorder to begin.</string>
+    <string name="settings_camera_in_use">In use</string>
+    <string name="settings_camera_off">Off</string>
+    <string name="settings_zone_label">Zone</string>
+    <string name="settings_stream_label">Stream</string>
+    <string name="settings_stream_auto">Auto</string>
+    <string name="settings_stream_main">HD</string>
+    <string name="settings_stream_sub">SD</string>
+    <string name="settings_stream_auto_no_video">Using HD — this camera\'s SD stream sends no picture. Choose Auto again to re-test.</string>
+
+    <plurals name="settings_wall_capacity">
+        <item quantity="one">Up to %1$d camera</item>
+        <item quantity="other">Up to %1$d cameras</item>
+    </plurals>
+
+    <!-- ==================== Recordings ==================== -->
+    <string name="recordings_pick_camera">Pick a camera, then scrub the timeline to any moment.</string>
+
+</resources>
