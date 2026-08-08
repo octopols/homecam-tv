@@ -29,14 +29,27 @@ Your Dahua NVR on the television, driven entirely by the remote.
 | **VLC**<br>free | A camera list, recorded playback, and recording health. VLC plays one stream you paste in and knows nothing about the recorder. |
 | **The NVR's own HDMI output / web UI** | The recorder can stay in the cupboard. No mouse, no Internet Explorer-era plugin, no second display. |
 
-### What they do better
+### What's missing — come and build it
 
-**tinyCam PRO is the better buy if you have mixed hardware.** It supports thousands of camera brands,
-PTZ, two-way audio, motion alerts, 24/7 recording to disk/cloud/FTP, time-lapse and a web server.
-This app does none of that. It talks to one recorder, on one protocol, on a television.
+tinyCam PRO is still the better buy for mixed hardware, and it's fair to say why: thousands of camera
+brands, PTZ, two-way audio, motion alerts, 24/7 recording to disk/cloud/FTP, time-lapse, a web server.
+This app has none of it. Each one is a good first contribution, and the hard part — a TV interface that
+never loses focus — already works:
 
-DMSS has push notifications and device setup. The NVR's own UI can change recorder settings — this app
-deliberately only reads them.
+| | Where to start |
+|---|---|
+| **PTZ** | Dahua exposes a PTZ CGI. The work is the d-pad scheme: pan on the stick, and a way to leave |
+| **Motion alerts** | The recorder already publishes events; nothing subscribes to them yet |
+| **ONVIF** | Would end the Dahua-only limitation and open the app to most other recorders |
+| **Two-way audio** | Nothing in the app captures a microphone today |
+| **Recording to the TV** | The stream is already decoded; it isn't written anywhere |
+| **Push notifications** | DMSS has them, this doesn't |
+
+**One thing is deliberately out of scope: writing to the recorder.** The app reads configuration and
+never changes it. A camera setup is the thing standing between you and evidence, and a TV in the living
+room is the wrong place to reconfigure it by accident. Use the NVR's own interface for that.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) covers the setup and the focus rules that keep a d-pad usable.
 
 ## Requirements
 
