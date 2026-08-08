@@ -2,124 +2,87 @@
 
 Your Dahua NVR on the television, driven entirely by the remote.
 
-A camera wall, recorded playback with a scrubbable timeline, and a health page that tells you whether
-anything is actually recording. Built for Android TV and Google TV — not a phone app with a TV manifest
-entry bolted on.
-
 ![Camera wall](docs/screenshots/01-camera-wall.jpg)
-
----
 
 ## What it does
 
-**Camera wall.** Every camera at once, 1×1 / 2×2 / 3×3. Select one for fullscreen on the main stream.
-
-**Recordings.** Pick a camera, then scrub a 24-hour timeline to any moment. Days with no footage are
-visibly empty rather than silently unplayable.
+- **Camera wall** — every camera at once, 1×1 / 2×2 / 3×3. Select one for fullscreen.
+- **Recorded playback** — scrub a 24-hour timeline to any moment. Days with no footage read as empty.
+- **Status** — whether everything is actually recording, and which stream each camera is on.
+- **Channel up / down changes camera** — in playback it keeps the time, so 18:05 on camera 1 becomes
+  18:05 on camera 2.
+- **Cameras configure themselves** — the app asks the recorder for its channels and uses its names.
+- **Handles broken sub-streams** — spots a stream with no picture and falls back to the main one.
 
 | | |
 |---|---|
 | ![Recordings](docs/screenshots/02-recordings.jpg) | ![Playback](docs/screenshots/03-playback.jpg) |
-
-**Status.** One sentence telling you whether everything is recording, then per-camera detail — which
-stream each is on, what resolution, and whether it answered at all. A recorder that is unreachable is
-reported as its own state, not as four dead cameras, because a router reboot and a dead camera need
-different responses.
-
-| | |
-|---|---|
 | ![Status](docs/screenshots/04-status.png) | ![Settings](docs/screenshots/05-settings.png) |
 
-**Channel up / down changes camera.** Live, it moves to the next one. In playback it carries the moment
-across — at 18:05 on camera 1, channel up plays 18:05 on camera 2, because you switch camera to see the
-same event from somewhere else.
+## How it compares
 
-**Cameras configure themselves.** The app asks the recorder for its channel list and uses the recorder's
-own names, so what a tile says matches the text burned into the video. Add a camera to the NVR, press
-Scan, and it appears. Nothing about your setup is compiled in.
-
-**It works around broken sub-streams.** Some channels advertise a sub-stream that returns audio and no
-video. The app notices when a stream produces no picture, remembers it, and uses the main stream for
-that camera from then on. You can also pin any camera to Auto / HD / SD by hand.
-
----
-
-## Why not the alternatives
-
-| Instead of | The problem |
+| Alternative | What HomeCam TV gives you over it |
 |---|---|
-| **The NVR's own HDMI output** | Needs the recorder next to the TV, and its interface is a mouse-driven desktop UI from 2010 |
-| **The vendor's mobile app, cast** | Designed for a touchscreen. Casting adds latency and a phone that has to stay awake |
-| **A generic RTSP player** | Plays one stream. No camera list, no recorded playback, no timeline, no idea whether anything is recording |
-| **General-purpose camera apps** | Usually phone-first, so the d-pad is an afterthought: focus lands nowhere, controls can't be reached, and text is sized for arm's length |
+| **[tinyCam Monitor FREE](https://play.google.com/store/apps/details?id=com.alexvas.dvr)**<br>$0, ad-supported | No ads. No 4-camera live limit — every channel the recorder reports. Recorded playback with a 24-hour timeline, which the free tier doesn't include at all. Cameras discovered and named by the recorder instead of added one at a time. |
+| **[tinyCam PRO](https://play.google.com/store/apps/details?id=com.alexvas.dvr.pro)**<br>$3.99 one-off | Free and open source. Playback reads the **recorder's own archive** — a timeline of what the NVR actually holds, scrubbed with the d-pad, rather than footage the app recorded itself. Channel up/down changes camera and keeps the moment. Detects a sub-stream that returns no picture and falls back to the main one. A status page that answers "is everything recording" in a sentence. Nothing to configure per camera. |
+| **[DMSS](https://play.google.com/store/apps/details?id=com.mm.android.DMSS)**<br>Dahua's own, free | A real television interface. DMSS installs on Android TV but is a phone UI — reports are that it doesn't work properly there. Every control here is reachable with a d-pad, and text is sized for three metres. |
+| **VLC**<br>free | A camera list, recorded playback, and recording health. VLC plays one stream you paste in and knows nothing about the recorder. |
+| **The NVR's own HDMI output / web UI** | The recorder can stay in the cupboard. No mouse, no Internet Explorer-era plugin, no second display. |
 
-The specific thing this does better is **being usable with a remote in one hand from across a room.**
-Every screen defines the control it opens on, so focus never lands nowhere and the remote never goes
-dead. Up out of a page returns to the tab you're on. Text is sized for three metres, not for a phone.
+### What they do better
 
-It is also **small**: one APK per CPU architecture, ~45–63 MB, instead of a single ~198 MB build carrying
-decoders for every architecture. On a TV box with 8 GB of storage that is the difference between
-"sideload it" and "can't".
+**tinyCam PRO is the better buy if you have mixed hardware.** It supports thousands of camera brands,
+PTZ, two-way audio, motion alerts, 24/7 recording to disk/cloud/FTP, time-lapse and a web server.
+This app does none of that. It talks to one recorder, on one protocol, on a television.
 
----
+DMSS has push notifications and device setup. The NVR's own UI can change recorder settings — this app
+deliberately only reads them.
 
 ## Requirements
 
-- Android TV or Google TV, **Android 6.0 (API 23)** or newer
-- A Dahua-protocol NVR or IP camera reachable on the same network, with RTSP enabled
-- Sub-streams enabled on each channel (`Camera → Encode → Sub Stream`) — the wall uses them so that
-  nine cameras don't decode nine full-resolution streams
-
----
+- Android TV / Google TV, **Android 6.0+**
+- A Dahua-protocol NVR or camera on the same network, RTSP enabled
+- Sub-streams enabled per channel (`Camera → Encode → Sub Stream`) — the wall uses them
 
 ## Install
 
-Releases ship **one APK per architecture**. Install the one matching your device:
-
 ```sh
 adb connect <tv-ip>:5555
-adb shell getprop ro.product.cpu.abi     # tells you which
+adb shell getprop ro.product.cpu.abi     # which APK you need
 adb install -r app-<abi>-release.apk
 ```
 
 | APK | For |
 |---|---|
-| `app-armeabi-v7a-release.apk` | 32-bit TV boxes. Many TVs report `armeabi-v7a` with no 64-bit ABI at all |
-| `app-arm64-v8a-release.apk` | 64-bit TV hardware, and the emulator on an Apple Silicon Mac |
-| `app-x86_64-release.apk` | The emulator on an Intel Mac |
+| `armeabi-v7a` | 32-bit TV boxes — most TVs, including ones running Android 14 |
+| `arm64-v8a` | 64-bit TV hardware |
+| `x86_64` | Emulator |
 
-Installing the wrong one succeeds and then fails when the decoder loads — on the first camera, not at
-install time — which looks like a broken app rather than a wrong file. Check the ABI first.
+The wrong ABI installs fine, then fails on the first camera. Check first.
 
 ## Set it up
 
-1. Open **Settings**
-2. **Address** — your recorder's IP. The editor takes digits only and moves between octets by itself
-3. **User** and **Password**
-4. **Scan for cameras**
+Settings → **Address** (digits only, octets advance themselves) → **User** and **Password** →
+**Scan for cameras**.
 
-Everything is stored on the TV. Nothing is sent anywhere.
+Everything stays on the TV.
 
----
+## Build
 
-## Build from source
-
-Needs **JDK 17** — Gradle 8.9 and AGP 8.6 accept nothing else.
+Needs **JDK 17**.
 
 ```sh
-./build-apk.sh              # debug APKs
-./build-apk.sh --install    # debug, then push to the connected TV (picks the right ABI)
-./build-apk.sh --release    # signed release, requires ../signing/keystore.properties
+./build-apk.sh              # debug
+./build-apk.sh --install    # debug, pushed to the TV with the right ABI
+./build-apk.sh --release    # signed, needs ../signing/keystore.properties
 ```
 
-Kotlin 2.0 · Compose (BOM 2024.09.03) · `androidx.tv:tv-material` · libVLC 3.6.5 for decoding ·
-Dahua CGI over HTTP Digest for camera discovery, snapshots and the recording index.
+Kotlin 2.0 · Compose · `androidx.tv:tv-material` · libVLC · Dahua CGI over HTTP Digest.
 
 ---
 
-## Made with love by Hirnaymay Bhaskar
-
-- Source — [github.com/octopols](https://github.com/octopols)
-- Support — [paypal.me/hirnaymay](https://paypal.me/hirnaymay)
+Made with love by **Hirnaymay Bhaskar** —
+[github.com/octopols](https://github.com/octopols) ·
+[paypal.me/hirnaymay](https://paypal.me/hirnaymay)
 
 Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
