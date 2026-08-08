@@ -6,6 +6,8 @@ A camera wall, recorded playback with a scrubbable timeline, and a health page t
 anything is actually recording. Built for Android TV and Google TV — not a phone app with a TV manifest
 entry bolted on.
 
+![Camera wall](docs/screenshots/01-camera-wall.jpg)
+
 ---
 
 ## What it does
@@ -15,10 +17,18 @@ entry bolted on.
 **Recordings.** Pick a camera, then scrub a 24-hour timeline to any moment. Days with no footage are
 visibly empty rather than silently unplayable.
 
+| | |
+|---|---|
+| ![Recordings](docs/screenshots/02-recordings.jpg) | ![Playback](docs/screenshots/03-playback.jpg) |
+
 **Status.** One sentence telling you whether everything is recording, then per-camera detail — which
 stream each is on, what resolution, and whether it answered at all. A recorder that is unreachable is
 reported as its own state, not as four dead cameras, because a router reboot and a dead camera need
 different responses.
+
+| | |
+|---|---|
+| ![Status](docs/screenshots/04-status.png) | ![Settings](docs/screenshots/05-settings.png) |
 
 **Channel up / down changes camera.** Live, it moves to the next one. In playback it carries the moment
 across — at 18:05 on camera 1, channel up plays 18:05 on camera 2, because you switch camera to see the
