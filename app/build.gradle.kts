@@ -29,8 +29,8 @@ android {
         // 23 rather than 21: libVLC's shared objects need it, and no Android TV device ships below it.
         minSdk = 23
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     signingConfigs {

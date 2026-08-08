@@ -61,7 +61,14 @@ private fun asAddress(entry: String): String {
     }
 
     if (current.isNotEmpty() && octets.size < OCTET_COUNT) octets += current
-    return octets.joinToString(".")
+    val text = octets.joinToString(".")
+
+    // A typed dot has to survive, or it cannot be seen and cannot be counted: joining finished octets alone
+    // renders "192.168.1." as "192.168.1", so the next digits land back in the previous octet and 192.168.1.110
+    // comes out as 192.168.111.0. Only an explicitly typed dot is kept — inventing one after an auto-advance
+    // would make it undeletable, since backspacing to remove it would immediately re-add it.
+    val separatorPending = entry.endsWith(".") && current.isEmpty() && octets.size in 1 until OCTET_COUNT
+    return if (separatorPending) "$text." else text
 }
 
 /** Four octets, each present and in range. Anything less cannot reach a recorder. */
